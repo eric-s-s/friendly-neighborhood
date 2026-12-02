@@ -1,0 +1,9 @@
+{{define "title"}}Home{{end}}
+{{define "content"}}
+  <h1>Friendly Neighborhood</h1>
+  {{if .Username}}
+    <p id="greeting">Welcome, {{.Username}}!</p>
+  {{else}}
+    <p><a href="/login">Log in</a></p>
+  {{end}}
+{{end}}
