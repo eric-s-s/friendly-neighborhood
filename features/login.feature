@@ -17,7 +17,10 @@ Feature: Logging in
     When I log in as "alice" with password "correct-horse"
     Then I should be redirected to the home page
     And I should be logged in
-    And my session should never be sent from other sites
+
+  Scenario: My session stays on this site
+    When I log in as "alice" with password "correct-horse"
+    Then my session should never be sent from other sites
 
   Scenario: Logging in with the wrong password
     When I log in as "alice" with password "wrong-password"

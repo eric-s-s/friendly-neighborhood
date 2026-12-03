@@ -41,10 +41,9 @@ type world struct {
 	app      *httptest.Server
 	client   *http.Client
 
-	resp      *http.Response
-	loginResp *http.Response // the last login attempt's response
-	body      string
-	doc       *html.Node
+	resp *http.Response
+	body string
+	doc  *html.Node
 }
 
 func initializeScenario(sc *godog.ScenarioContext) {
@@ -103,9 +102,7 @@ func (w *world) iVisitTheLoginPage() error {
 
 func (w *world) iLogInAs(username, password string) error {
 	form := url.Values{"username": {username}, "password": {password}}
-	err := w.record(w.client.PostForm(w.app.URL+"/login", form))
-	w.loginResp = w.resp
-	return err
+	return w.record(w.client.PostForm(w.app.URL+"/login", form))
 }
 
 func (w *world) iShouldSeeALoginForm() error {
@@ -129,10 +126,10 @@ func (w *world) theFormShouldHaveField(name string) error {
 }
 
 // The test client doesn't enforce SameSite the way a browser does, so this
-// checks the attribute the server asked the browser to apply. It reads
-// loginResp because later steps replace w.resp with other requests.
+// checks the attribute the server asked the browser to apply, on the
+// Set-Cookie of the response that logged us in.
 func (w *world) sessionIsSameSiteStrict() error {
-	for _, c := range w.loginResp.Cookies() {
+	for _, c := range w.resp.Cookies() {
 		if c.Name != "session" {
 			continue
 		}
