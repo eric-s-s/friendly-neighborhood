@@ -1,0 +1,34 @@
+version: "2"
+
+linters:
+  default: standard # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - cyclop
+    - errorlint
+    - forbidigo
+    - gochecknoglobals
+    - gosec
+  settings:
+    cyclop:
+      # Each decision gets its own function that is easy to reason about.
+      max-complexity: 4
+    forbidigo:
+      analyze-types: true
+      forbid:
+        - pattern: ^os\.(Getenv|LookupEnv|Environ)$
+          msg: read settings through internal/config
+  exclusions:
+    rules:
+      - path: ^internal/config/
+        linters: [forbidigo]
+      # Every assertion in a test counts as a decision.
+      - path: _test\.go$
+        linters: [cyclop]
+
+formatters:
+  enable:
+    - gofmt
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
