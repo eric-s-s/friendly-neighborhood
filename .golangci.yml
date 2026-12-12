@@ -17,9 +17,15 @@ linters:
       forbid:
         - pattern: ^os\.(Getenv|LookupEnv|Environ)$
           msg: read settings through internal/config
+        - pattern: ^http\.(ServeMux\.)?(Handle|HandleFunc)$
+          msg: register routes in internal/routing
   exclusions:
     rules:
       - path: ^internal/config/
+        text: read settings through internal/config
+        linters: [forbidigo]
+      - path: ^internal/routing/|_test\.go$
+        text: register routes in internal/routing
         linters: [forbidigo]
       # Every assertion in a test counts as a decision.
       - path: _test\.go$

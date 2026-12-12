@@ -16,10 +16,7 @@ raised limit; if a rule seems wrong for a case, stop and ask.
 - **No retyped values in tests.** Use the constant the code already defines.
 - **Step definitions take values from the feature file as parameters.** Never
   hardcode a value, such as a neighbor's name, that a feature quotes.
-- **Feature files stay small.** Past 8 different example values, move them into
-  named fixtures.
 - **Routes are registered only in `internal/routing`.**
-- **Templates are loaded by directory**, not listed by file name.
 - **Environment variables are read only in `internal/config`.**
 - **No global variables**, apart from errors, compiled regular expressions and
   embedded files.
@@ -36,11 +33,18 @@ No tool checks these, so check them yourself and when reviewing:
   return a value and an error, leaving at the first error.
 - **Storage concerns belong to the store**: locking, consistency and duplicate
   keys. Some duplication is fine until the shared shape is clear.
+- **Load templates from their directory** instead of listing them by file name.
 - **Specify behaviour first** in Gherkin under `features/`.
+- **Keep feature files small.** When one fills up with example names and
+  passwords, move them into named fixtures.
 - **Keep each review change in its own commit**, so reviewers can see what it changed.
 
 ## Adding a rule
 
-When a review comment could apply again, prefer a check over a note here. Use a
-golangci-lint linter if one fits. Otherwise add a rule and its test to
-`internal/codecheck`, and list it in `conventions_test.go`.
+Use the first of these that works:
+
+1. A golangci-lint linter or setting in `.golangci.yml`.
+2. A line under "Needs judgment" above.
+3. A custom rule in `internal/codecheck`, listed in `conventions_test.go`. Only
+   add one when no linter can do the job and the same problem has come up more
+   than once.

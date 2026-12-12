@@ -1,9 +1,7 @@
 package codecheck
 
 import (
-	"fmt"
-	"reflect"
-	"strings"
+	"slices"
 	"testing"
 )
 
@@ -15,35 +13,9 @@ func TestParseFeature(test *testing.T) {
     Then I should see ""
     But not "dave"
 `)
-	want := []FeatureStep{
-		{Line: 3, Keyword: "Given", Values: []string{"carol", "hunter2"}},
-		{Line: 4, Keyword: "Given"},
-		{Line: 5, Keyword: "Then"},
-		{Line: 6, Keyword: "Then", Values: []string{"dave"}},
+	if want := []string{"carol", "hunter2", "dave"}; !slices.Equal(feature.Values, want) {
+		test.Errorf("got %q, want %q", feature.Values, want)
 	}
-	if !reflect.DeepEqual(feature.Steps, want) {
-		test.Errorf("got %+v, want %+v", feature.Steps, want)
-	}
-}
-
-func TestCheckFeatureSize(test *testing.T) {
-	repository := parse(test, map[string]string{
-		"at_limit.feature":   featureWithNeighbors(maximumFeatureValues),
-		"over_limit.feature": featureWithNeighbors(maximumFeatureValues + 1),
-	})
-	expectLocations(test, CheckFeatureSize(repository), "over_limit.feature:1")
-}
-
-// featureWithNeighbors mentions each neighbor twice, to show that repeats
-// aren't counted, and checks one unrelated value, to show that outcomes aren't.
-func featureWithNeighbors(count int) string {
-	var feature strings.Builder
-	for number := range count {
-		fmt.Fprintf(&feature, "Given a neighbor \"neighbor %d\"\n", number)
-		fmt.Fprintf(&feature, "When I greet \"neighbor %d\"\n", number)
-	}
-	feature.WriteString("Then I should see \"Hello\"\n")
-	return feature.String()
 }
 
 func TestCheckHardcodedFeatureValues(test *testing.T) {
