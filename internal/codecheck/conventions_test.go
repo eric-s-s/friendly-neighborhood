@@ -19,6 +19,7 @@ func TestConventions(test *testing.T) {
 		"names are spelled out":                   CheckNames,
 		"file names say what is inside":           CheckFileNames,
 		"every file has tests":                    CheckFileTests,
+		"shared test functions live together":     CheckSharedTestFunctions,
 		"tests use constants":                     CheckRetypedConstants,
 		"steps take feature values as parameters": CheckHardcodedFeatureValues,
 	}

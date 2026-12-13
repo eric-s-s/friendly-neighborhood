@@ -92,7 +92,7 @@ func (repository *Repository) loadGoFile(root fs.FS, filePath string) error {
 		return err
 	}
 	positions := token.NewFileSet()
-	syntax, err := parser.ParseFile(positions, filePath, content, parser.SkipObjectResolution)
+	syntax, err := parser.ParseFile(positions, filePath, content, 0)
 	if err != nil {
 		return err
 	}

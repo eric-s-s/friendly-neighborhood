@@ -15,6 +15,8 @@ raised limit; if a rule seems wrong for a case, stop and ask.
   alone or as one word of a longer file name. Name it for what it does.
 - **One decision per function**, roughly: complexity is limited to 4.
 - **Every Go file with functions has its own `_test.go` file.**
+- **Functions shared by a package's test files live in
+  `testing_infrastructure_test.go`**, not in one of the files that uses them.
 - **No retyped values in tests.** Use the constant the code already defines.
 - **Step definitions take values from the feature file as parameters.** Never
   hardcode a value, such as a neighbor's name, that a feature quotes.
