@@ -1,0 +1,52 @@
+version: "2"
+
+linters:
+  default: standard # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - cyclop
+    - errorlint
+    - forbidigo
+    - gochecknoglobals
+    - gosec
+    - revive
+  settings:
+    cyclop:
+      # Each decision gets its own function that is easy to reason about.
+      max-complexity: 4
+    forbidigo:
+      analyze-types: true
+      forbid:
+        - pattern: ^os\.(Getenv|LookupEnv|Environ)$
+          msg: read settings through internal/config
+        - pattern: ^http\.(ServeMux\.)?(Handle|HandleFunc)$
+          msg: register routes in internal/routing
+    revive:
+      rules:
+        # Only the banned names; the rule's other checks are switched off.
+        # Keep the list in step with vagueWord in internal/codecheck.
+        - name: package-naming
+          arguments:
+            - skip-convention-name-check: true
+              skip-top-level-check: true
+              skip-default-bad-name-check: true
+              skip-collision-with-common-std: true
+              user-defined-bad-names: [helper, helpers, util, utils, utility, utilities, tools]
+  exclusions:
+    rules:
+      - path: ^internal/config/
+        text: read settings through internal/config
+        linters: [forbidigo]
+      - path: ^internal/routing/|_test\.go$
+        text: register routes in internal/routing
+        linters: [forbidigo]
+      # Every assertion in a test counts as a decision.
+      - path: _test\.go$
+        linters: [cyclop]
+
+formatters:
+  enable:
+    - gofmt
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

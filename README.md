@@ -11,6 +11,13 @@ go test ./...                 # everything
 go test -v ./features/        # feature specs, with scenario-by-scenario output
 ```
 
+Check everything CI checks, including linting and this repository's own conventions
+(see [`AGENTS.md`](AGENTS.md)):
+
+```sh
+make check                    # or just: make test, make lint, make conventions
+```
+
 Run the site locally (there's no sign-up yet, so seed a demo account):
 
 ```sh
