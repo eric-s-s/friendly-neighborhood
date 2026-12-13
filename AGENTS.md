@@ -4,6 +4,9 @@ Run `make check` before calling work finished, and fix what it reports. It is
 also what CI runs. Don't silence a check with `//nolint`, an exclusion or a
 raised limit; if a rule seems wrong for a case, stop and ask.
 
+**Ask for permission before every commit.** Being asked to make a change is not
+permission to commit it, and permission for one commit doesn't cover the next.
+
 ## Checked automatically
 
 `make lint` (`.golangci.yml`) and `make conventions` (`internal/codecheck`) enforce:
