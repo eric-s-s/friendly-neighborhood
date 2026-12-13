@@ -8,6 +8,7 @@ linters:
     - forbidigo
     - gochecknoglobals
     - gosec
+    - revive
   settings:
     cyclop:
       # Each decision gets its own function that is easy to reason about.
@@ -19,6 +20,17 @@ linters:
           msg: read settings through internal/config
         - pattern: ^http\.(ServeMux\.)?(Handle|HandleFunc)$
           msg: register routes in internal/routing
+    revive:
+      rules:
+        # Only the banned names; the rule's other checks are switched off.
+        # Keep the list in step with vagueWord in internal/codecheck.
+        - name: package-naming
+          arguments:
+            - skip-convention-name-check: true
+              skip-top-level-check: true
+              skip-default-bad-name-check: true
+              skip-collision-with-common-std: true
+              user-defined-bad-names: [helper, helpers, util, utils, utility, utilities, tools]
   exclusions:
     rules:
       - path: ^internal/config/

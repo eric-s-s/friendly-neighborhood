@@ -17,6 +17,7 @@ func TestConventions(test *testing.T) {
 
 	rules := map[string]func(Repository) []Violation{
 		"names are spelled out":                   CheckNames,
+		"file names say what is inside":           CheckFileNames,
 		"every file has tests":                    CheckFileTests,
 		"tests use constants":                     CheckRetypedConstants,
 		"steps take feature values as parameters": CheckHardcodedFeatureValues,

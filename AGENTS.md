@@ -11,6 +11,8 @@ raised limit; if a rule seems wrong for a case, stop and ask.
 - **Spell names out**, including where Go usually abbreviates: `request` not
   `r`, `response` not `w`, `found` not `ok`, `test` not `t`, `router` not
   `mux`, and a real word for receivers. Only `err`, `ctx` and `id` are exempt.
+- **No file or package is named `helpers`, `utils`, `utilities` or `tools`**,
+  alone or as one word of a longer file name. Name it for what it does.
 - **One decision per function**, roughly: complexity is limited to 4.
 - **Every Go file with functions has its own `_test.go` file.**
 - **No retyped values in tests.** Use the constant the code already defines.
