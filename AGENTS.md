@@ -29,8 +29,9 @@ raised limit; if a rule seems wrong for a case, stop and ask.
 
 No tool checks these, so check them yourself and when reviewing:
 
-- **One responsibility per type and package.** A server handles requests; it
-  doesn't also decide which routes exist.
+- **One responsibility per type, file and package**, and the name says what it
+  is. A server handles requests; it doesn't also decide which routes exist.
+  Code shared between files belongs in a file named for that purpose.
 - **Name things for what they are or do.** Use create, read, update and delete
   for storage operations: `Read`, not `Lookup`.
 - **Write multi-step handlers as a pipeline** of small functions that each
